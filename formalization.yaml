@@ -1,0 +1,127 @@
+version: v0.4
+project:
+  name: "An upper bound for the second largest distinct prime factor of an odd perfect number"
+  description: >-
+    Let N be an odd perfect number. For any two prime divisors p < q of N,
+    the smaller one satisfies p^11 ≤ 2^22 N^2. Consequently the second
+    largest distinct prime factor satisfies P₂(N) ≤ 4 N^(2/11). The proof
+    separates the possible exponents of the two selected primes using
+    Euler's decomposition. In a mixed case it bounds the overlap of
+    prime powers with a cyclotomic value and uses a gap in the ratio of
+    a divisor sum to its argument. The two estimates constrain the same
+    remaining cofactor. All inequalities in the main statements are in
+    natural numbers. No external size bound on N is assumed. The result
+    leaves existence of odd perfect numbers open.
+  authors: ["Haozun Huang"]
+  responsible_maintainers: ["Haozun Huang"]
+  license: MIT
+
+classification:
+  arxiv: [math.NT]
+  msc2020: ["11A25", "11A05"]
+
+sources:
+  - title: "奇完全数的第二大素因子 · 逐引理证明"
+    id: "urn:sha256:c91002e240d563072fc387bbffc39410d4f95d429dad64ca346e463140ab3d6b"
+    type: other
+    relationship: other
+    location: "Local companion note prime_bounds/PROOF.md, opening theorem and sections 1–6"
+    note: >-
+      Codex drafted this unpublished companion note during the same project
+      as the Lean development. It describes the argument for the two
+      statements here. The digest identifies the file. Its discussion of
+      the largest prime in section 7 does not supply an additional theorem.
+  - title: "Power-Saving Upper Bounds on the Largest Prime Factors and Prime Products of an Odd Perfect Number"
+    authors: ["Bradley Arthur Taylor"]
+    id: "https://github.com/batchatco/opn-prime-factors/blob/v2.0.0/paper/main.tex"
+    type: paper
+    relationship: adapts
+    location: "Theorem 1.1 and sections 2–3"
+    note: >-
+      The residual cofactor argument adapts Taylor's prime removal and
+      abundancy gap method. The earlier estimate P₂^21 < 24576 N^4
+      is a comparison point. None of its conclusions is assumed.
+  - title: "Improved Bounds for the Radical and Prime Factors of Odd Perfect Numbers"
+    authors: ["Qiyi Xin"]
+    id: "https://doi.org/10.5281/zenodo.25191348"
+    type: paper
+    relationship: background
+    location: "Section 5"
+    note: >-
+      The supplied literature notes point out a related quadratic
+      congruence for prime powers. The local cubic estimate is proved here.
+  - title: "Upper bounds on the second largest prime factor of an odd perfect number"
+    authors: ["Joshua Zelinsky"]
+    id: "https://arxiv.org/abs/1810.11734v3"
+    type: paper
+    relationship: background
+    note: "The exponent 1/5 provides a historical comparison."
+
+related_formalizations:
+  - id: "urn:sha256:a4061445920087a6d8fb45623e0fecab7646722afd74e7b8e85d6fe1d9e6662b"
+    relationship: adapts
+    note: >-
+      The local OPN-P2-replay.zip and its prime_bounds sources supplied the
+      existing proof. The port keeps the two theorem types, makes the modules
+      public, extracts the required parts of OpnRadical.Core and updates two
+      uses of the renamed pointwise addition lemma. PrimeBounds.Main becomes
+      Solution.lean and the audit becomes ImportCheck.lean.
+  - id: "https://github.com/batchatco/opn-prime-factors/tree/v2.0.0"
+    relationship: other
+    note: "Related Lean development for Taylor's bounds. This project does not import that repository."
+
+automation:
+  methods:
+    - method: agent
+      framework: OpenAI Codex
+      models: ["GPT-6.3 Astra"]
+      tool_setup: >-
+        Haozun Huang set the research direction and requested a machine-checked
+        improvement. The agent investigated previous bounds, developed the
+        cubic estimate and its combination with the residual cofactor argument,
+        wrote the PrimeBounds proofs and companion note, and ran arithmetic
+        tests, Lean 4.36.0 and leanchecker. It reused the Weights and Core
+        modules of an earlier AI-assisted project on radicals.
+    - method: agent
+      framework: OpenAI Codex
+      models: ["GPT-6.3 Astra"]
+      tool_setup: >-
+        At Huang's direction the agent ported the proof to Lean 4.37.1,
+        prepared the Challenge and Solution, compared the sources, drafted
+        the public documentation and ran the verification tools.
+  notes: >-
+    The model labels are from the Codex project sessions. The earlier
+    foundation modules have no complete model history. The Lean proof uses
+    Mathlib tactics and a local macro for combining logarithmic inequalities.
+
+review:
+  status: unchecked
+  notes: >-
+    Automated rechecking and source comparison only. No independent human
+    review or certification of priority is claimed.
+
+fidelity:
+  divergences: >-
+    The fractional-power inequality is stated via its eleventh power.
+    The maximum of an empty set of natural numbers is zero. The definition
+    remains total for inputs with fewer than two distinct prime factors.
+
+status:
+  scope: "The smaller divisor of an increasing pair and the second largest distinct prime divisor."
+  known_gaps:
+    - "No existence or nonexistence result, and no new bound on the largest prime alone."
+    - "Novelty is unestablished. A smaller exponent alone gives no pointwise comparison at small inputs."
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: [propext, Quot.sound, Classical.choice]
+  main_results:
+    - declaration: PrimeBounds.pair_bound
+      file: Solution.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      comparator_config: comparator.json
+    - declaration: PrimeBounds.second_prime_bound
+      file: Solution.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      comparator_config: comparator.json
