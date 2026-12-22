@@ -1,0 +1,22 @@
+cff-version: 1.2.0
+message: "Please cite the accompanying preprint when using these proofs."
+title: "Products of two and three prime divisors of an odd perfect number"
+authors:
+  - family-names: Huang
+    given-names: Haozun
+    orcid: "https://orcid.org/0009-0001-3656-0400"
+type: software
+license: MIT
+date-released: "2026-12-22"
+repository-code: "https://github.com/u5n/odd-perfect-p2"
+preferred-citation:
+  type: generic
+  title: "Products of two and three prime divisors of an odd perfect number"
+  authors:
+    - family-names: Huang
+      given-names: Haozun
+      orcid: "https://orcid.org/0009-0001-3656-0400"
+  doi: "10.5281/zenodo.25508424"
+  year: 2026
+  publisher:
+    name: Zenodo

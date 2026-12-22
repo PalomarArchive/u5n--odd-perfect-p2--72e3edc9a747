@@ -1,0 +1,18 @@
+'PrimeBounds.Estimate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PrimeBounds.F' depends on axioms: [propext]
+'PrimeBounds.Near' does not depend on any axioms
+'PrimeBounds.Relation' depends on axioms: [propext]
+'PrimeBounds.W' depends on axioms: [propext, Classical.choice, Quot.sound]
+'_private.PrimeBounds.Main.0.PrimeBounds.below_max' depends on axioms: [propext, Classical.choice, Quot.sound]
+'_private.PrimeBounds.Cubic.0.PrimeBounds.fifth' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PrimeBounds.largestPrime' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PrimeBounds.mass' depends on axioms: [propext, Quot.sound]
+'_private.PrimeBounds.Product.0.PrimeBounds.one_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'_private.PrimeBounds.Cubic.0.PrimeBounds.power_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PrimeBounds.secondPrime' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PrimeBounds.sigmaPow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PrimeBounds.sums' depends on axioms: [propext, Classical.choice, Quot.sound]
+'_private.PrimeBounds.Product.0.PrimeBounds.tail_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PrimeBounds.thirdPrime' depends on axioms: [propext, Classical.choice, Quot.sound]
+'_private.PrimeBounds.Residual.0.PrimeBounds.unused' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS: 17 private lemmas, definitions and structures audited.

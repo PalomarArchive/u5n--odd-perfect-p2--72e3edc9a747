@@ -1,0 +1,13 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "PrimeBounds.Solution",
+  "theorem_names": [
+    "PrimeBounds.product_pair",
+    "PrimeBounds.product_triple"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

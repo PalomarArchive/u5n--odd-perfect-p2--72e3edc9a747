@@ -1,0 +1,13 @@
+.lake/
+__pycache__/
+*.pyc
+*.zip
+*.bundle
+.venv/
+.DS_Store
+Thumbs.db
+*.aux
+*.log
+*.out
+*.toc
+*.synctex.gz

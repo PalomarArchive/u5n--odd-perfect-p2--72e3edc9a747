@@ -1,16 +1,28 @@
-# The second largest prime factor of an odd perfect number
+# Prime divisors of odd perfect numbers
+
+[Read the paper](products/paper/prime-products.pdf) · [Zenodo](https://doi.org/10.5281/zenodo.25508424) · [Proofs and verification logs](products/) · [中文证明](products/PROOF.md)
+
+Let $P_1>P_2>P_3$ be the three largest distinct prime divisors of an odd perfect number $N$. The product bounds hold for any two or three distinct prime divisors.
+
+$$
+P_1 P_2 \le 16 N^{7/15}, \qquad P_1 P_2 P_3 \le 2^{16/3} N^{41/75}.
+$$
+
+The [product project](products/) includes the proofs of both inequalities and the second-prime bound used below. Run its checks inside `products/` with Lean 4.36.0. The original project at the repository root uses Lean 4.37.1 and has its own Comparator configuration. Each directory pins its own Mathlib revision.
+
+## The second largest prime factor
 
 If $N$ is odd and perfect, its second largest distinct prime factor satisfies $P_2(N) \le 4N^{2/11}$. The [Lean proof](Solution.lean) establishes the equivalent inequality $P_2(N)^{11} \le 2^{22}N^2$ in natural numbers. The existence of odd perfect numbers remains open.
 
 **Authorship and AI use.** Haozun Huang directed the project and maintains this formalization. OpenAI Codex developed the mathematical argument, including the cubic estimate and its combination with the cofactor bound, wrote the Lean proofs using two existing foundation modules, and prepared the documentation and verification checks. The [project record](formalization.yaml) describes the sources, the port to Lean 4.37.1 and the extent of the checks. No independent human review or claim of priority is implied.
 
-## Why pairs of prime factors matter
+### Why pairs of prime factors matter
 
 For an odd perfect number N, write σ for the sum of positive divisors. The identity σ(N) = 2N forces every odd prime power dividing N to divide the product of the divisor sums of the other prime-power components. This constrains two large primes more strongly than considering each one separately.
 
 The [statements of record](Challenge.lean) use Mathlib's `Nat.Perfect`, `Odd` and `Nat.primeFactors`. Multiplicity affects the proof through `Nat.factorization`, but it never changes the rank of a prime. For example, the second prime of 45 is 3, and the second prime of 49 is 0. The conditional theorem requires no example of an odd perfect number.
 
-## The main calculation
+### The main calculation
 
 The proof of [pair_bound](Solution.lean) splits according to the two exponents. If either exponent is at least three, removing that component from the divisor sum gives a direct estimate. The proof of Euler's decomposition in [Core](OpnRadical/Core.lean) excludes two exponents equal to one. That leaves two squares or a square and a first power.
 

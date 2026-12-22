@@ -1,0 +1,195 @@
+[source] 21 modules, 93 public lemmas and theorems
+[pin] mathlib fc4f59e577feb1a4956671bc04ac18aaaf8cd842 HEAD verified
+[pin] plausible 054b228ce0ac61d767c6e71ba73a24728f191b72 HEAD verified
+[pin] LeanSearchClient 4fb58e749ef3fc0395fe274f6cab70c2ea85f1c9 HEAD verified
+[pin] importGraph 8370c640afcd1cc3fb1cb9bf1560cc66eafee5e0 HEAD verified
+[pin] proofwidgets 2f0f3520daeac2d9310ff25b7a877a0e5cdaa203 HEAD verified
+[pin] aesop 66ff77cf0c4c898799e4b94d14db55f7a02d0c5a HEAD verified
+[pin] Qq ff055a2fcc835935e0ae607339b455a5f5896b4b HEAD verified
+[pin] batteries b4b25a3886a16daacaf6615c2eea7170a6e8f458 HEAD verified
+[pin] Cli 50810f72af7618bee62fe9800dc26e806c188703 HEAD verified
+Lean (version 4.36.0, x86_64-w64-windows-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+Empty local build directory. SHA-256 of each source file follows.
+[compiled] PrimeBounds.Weights 66300f5c0e2510465764d1a085753dd47bb678ed67a4ce85d7a9ab6544e55e55
+[compiled] PrimeBounds.Core 83c928afcd1257cf6663b92528ac9c45a384e0dca840ffbf08d2fd78c3b5aa7e
+[compiled] PrimeBounds.Local 7ff30543b196b5e76351010c98db2cd85e8d1434100ab7f254e9746281e15971
+[compiled] PrimeBounds.Cubic 45332adebeaf60b435c18f846dd6d8a7e1e7cba6829a2387112932cfe4b5fbf8
+[compiled] PrimeBounds.Product 959231c7d0f546e985cb02bbb8fe9d25858c34861942c67f18ce784947d2ba0e
+[compiled] PrimeBounds.Gap 535bc6d628620aa179d8328b07a41db14ea95aa92a4d5453a2eb9e0a6c740b8f
+[compiled] PrimeBounds.Residual a38a67ab6447c95cc226fc4b30d4e5eb8cafecefbb8dfe2cd5d0d5d37cd3b52f
+[compiled] PrimeBounds.Cases acef9390694bad505f8e3b43fa8bd80d4362a3dfefa3a939ebd380b34b05c970
+[compiled] PrimeBounds.Components fb9bdcb30e62ed465d7a2c5677b88ca96b37c7dd7252c0767eb970a738e6ebb2
+[compiled] PrimeBounds.Second 47eb9b00871b86a4b3eaa5c568e707976e819ad281d2c4396733b5bafd93bb93
+[compiled] PrimeBounds.Largest 75087aafbcb28a4c2e75257fa6f55e4369278d9a0b6a33ac6d20cdf719c3cff5
+[compiled] PrimeBounds.Shift 159bc411b6bac2e9d91cfcf7ac4edf215c5438ee9729bac1f3339faf1b5c3d88
+[compiled] PrimeBounds.Supply 2e43e3b9fd1662c528c4da4c012a43ebcc6b3f57faeaf5631bd6a9eb24a01dc6
+[compiled] PrimeBounds.Pair a30361f5e09c8f6ff373b2ab9b05c3553a2782f4dd7d38139f86c1f9deef3034
+[compiled] PrimeBounds.Return f8d0cfecb3d2c8ff3909ace51956426a5c9971b6a87ba14dc55e5769ac80f5c8
+[compiled] PrimeBounds.ThreeGap afffcbdbc4000d34fcaf4f13404879d15648c53395c73f72c9c81074e8121c43
+[compiled] PrimeBounds.ThreeMixed bb81fecf698726561175a3d49dad2c9bdae863b907ae968aceb16e0b465812c4
+[compiled] PrimeBounds.Triple cadf85b106e0c32f73ecfc4d024c9d2ead63d640d5aa3d5380b425fa1d9750be
+[compiled] PrimeBounds.Main 51536352656c78b3dbd6b432bc91eee45760a0861e3b329c74520f11496b45bf
+[compiled] PrimeBounds.Solution 7d447815e399783910884d421b168e2470867242718f70f920ec71922c744087
+PrimeBounds.pair_bound {N p q : ℕ} (h : N.Perfect) (ho : Odd N) (hp : p ∈ N.primeFactors) (hq : q ∈ N.primeFactors)
+  (hlt : p < q) : p ^ 11 ≤ 2 ^ 22 * N ^ 2
+PrimeBounds.two_product {N p q : ℕ} (h : N.Perfect) (ho : Odd N) (hp : p ∈ N.primeFactors) (hq : q ∈ N.primeFactors)
+  (hlt : p < q) : (p * q) ^ 15 ≤ 2 ^ 60 * N ^ 7
+PrimeBounds.three_product {N a b c : ℕ} (h : N.Perfect) (ho : Odd N) (ha : a ∈ N.primeFactors) (hb : b ∈ N.primeFactors)
+  (hc : c ∈ N.primeFactors) (hab : a < b) (hbc : b < c) : (a * b * c) ^ 9 ≤ 2 ^ 48 * N ^ 5
+PrimeBounds.three_product_sharp {N a b c : ℕ} (h : N.Perfect) (ho : Odd N) (ha : a ∈ N.primeFactors)
+  (hb : b ∈ N.primeFactors) (hc : c ∈ N.primeFactors) (hab : a < b) (hbc : b < c) : (a * b * c) ^ 75 ≤ 2 ^ 400 * N ^ 41
+PrimeBounds.second_prime_bound {N : ℕ} (h : N.Perfect) (ho : Odd N) : PrimeBounds.secondPrime N ^ 11 ≤ 2 ^ 22 * N ^ 2
+PrimeBounds.two_largest_bound {N : ℕ} (h : N.Perfect) (ho : Odd N) :
+  (PrimeBounds.largestPrime N * PrimeBounds.secondPrime N) ^ 15 ≤ 2 ^ 60 * N ^ 7
+PrimeBounds.three_largest_bound {N : ℕ} (h : N.Perfect) (ho : Odd N) :
+  (PrimeBounds.largestPrime N * PrimeBounds.secondPrime N * PrimeBounds.thirdPrime N) ^ 9 ≤ 2 ^ 48 * N ^ 5
+PrimeBounds.three_largest_sharp {N : ℕ} (h : N.Perfect) (ho : Odd N) :
+  (PrimeBounds.largestPrime N * PrimeBounds.secondPrime N * PrimeBounds.thirdPrime N) ^ 75 ≤ 2 ^ 400 * N ^ 41
+PrimeBounds.product_pair {N p q : ℕ} (h : N.Perfect) (ho : Odd N) (hp : p ∈ N.primeFactors) (hq : q ∈ N.primeFactors)
+  (hlt : p < q) : (p * q) ^ 15 ≤ 2 ^ 60 * N ^ 7
+PrimeBounds.product_triple {N a b c : ℕ} (h : N.Perfect) (ho : Odd N) (ha : a ∈ N.primeFactors)
+  (hb : b ∈ N.primeFactors) (hc : c ∈ N.primeFactors) (hab : a < b) (hbc : b < c) : (a * b * c) ^ 75 ≤ 2 ^ 400 * N ^ 41
+'PrimeBounds.F_le_two_mul_sq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PrimeBounds.F_odd' depends on axioms: [propext, Quot.sound]
+'PrimeBounds.F_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PrimeBounds.Near.pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PrimeBounds.W_eight' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PrimeBounds.W_four' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PrimeBounds.W_mono' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PrimeBounds.W_mul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PrimeBounds.W_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PrimeBounds.W_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PrimeBounds.W_pow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PrimeBounds.W_sixteen' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PrimeBounds.W_thirtytwo' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PrimeBounds.allocate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PrimeBounds.chain_cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PrimeBounds.component_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PrimeBounds.cross' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PrimeBounds.cubic_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PrimeBounds.euler_odd_perfect' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PrimeBounds.even_other' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PrimeBounds.exp_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PrimeBounds.factorization_prod_apply' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PrimeBounds.forced_supplier' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PrimeBounds.gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PrimeBounds.gap_sorted' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PrimeBounds.gcd_prod_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PrimeBounds.high' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PrimeBounds.identities' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PrimeBounds.late_square' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PrimeBounds.le_of_W_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PrimeBounds.linear_overlap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PrimeBounds.linked_primes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PrimeBounds.local_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PrimeBounds.mass_le_sums' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PrimeBounds.mass_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PrimeBounds.mass_split' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PrimeBounds.mixed_case' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PrimeBounds.mul_sub_one_sigmaPow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PrimeBounds.norms' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PrimeBounds.not_dvd_q_add_one_of_dvd_F' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PrimeBounds.not_dvd_sigmaPow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PrimeBounds.odd_factor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PrimeBounds.odd_sq_sum_mod_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PrimeBounds.one_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PrimeBounds.ordinary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PrimeBounds.pair_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PrimeBounds.pair_data' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PrimeBounds.pair_mixed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PrimeBounds.peeled' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PrimeBounds.pow_le_sigma' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PrimeBounds.pow_lt_sigma' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PrimeBounds.prime_cube' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PrimeBounds.prime_dvd_finset_prod_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PrimeBounds.prod_sigmaPow_eq_sigma' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PrimeBounds.product_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PrimeBounds.product_triple' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PrimeBounds.reciprocal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PrimeBounds.rel_euler' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PrimeBounds.rel_joint' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PrimeBounds.rel_self' depends on axioms: [propext]
+'PrimeBounds.rel_square' depends on axioms: [propext, Quot.sound]
+'PrimeBounds.remove_component' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PrimeBounds.residual' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PrimeBounds.rest' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PrimeBounds.rest_odd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PrimeBounds.return_overlap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PrimeBounds.second_prime_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PrimeBounds.separated' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PrimeBounds.shift_estimate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PrimeBounds.shifted_case' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PrimeBounds.sigmaPow_eq_sigma_prime_pow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PrimeBounds.sigmaPow_le_two_mul_pow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PrimeBounds.sigmaPow_mod_prime' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PrimeBounds.sigmaPow_mod_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PrimeBounds.sigmaPow_odd_mul_factor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PrimeBounds.sigmaPow_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PrimeBounds.sigmaPow_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PrimeBounds.sigmaPow_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PrimeBounds.split_div' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PrimeBounds.square_case' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PrimeBounds.stage' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PrimeBounds.strip' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PrimeBounds.sums_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PrimeBounds.sums_split' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PrimeBounds.supply' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PrimeBounds.three_largest_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PrimeBounds.three_largest_sharp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PrimeBounds.three_product' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PrimeBounds.three_product_sharp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PrimeBounds.three_rest' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PrimeBounds.triple_mixed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PrimeBounds.two_largest_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PrimeBounds.two_product' depends on axioms: [propext, Classical.choice, Quot.sound]
+[compiled] PrimeBounds.Audit 3f8d361a72e21cce37b59d2c94a3c3e7088254f22e6e8b3edee7fc00abec0093
+[axioms] 93 reports passed. All 10 targets use exactly propext, Classical.choice, Quot.sound.
+[fresh] Replaying the complete import closure from an empty kernel environment.
+[replay] leanchecker --verbose per module, 3 processes at most
+replaying PrimeBounds.Weights
+[passed] PrimeBounds.Weights
+replaying PrimeBounds.Core
+[passed] PrimeBounds.Core
+replaying PrimeBounds.Local
+[passed] PrimeBounds.Local
+replaying PrimeBounds.Product
+replaying PrimeBounds.Gap
+replaying PrimeBounds.Cubic
+[passed] PrimeBounds.Cubic
+[passed] PrimeBounds.Product
+[passed] PrimeBounds.Gap
+replaying PrimeBounds.Residual
+[passed] PrimeBounds.Residual
+replaying PrimeBounds.Components
+replaying PrimeBounds.Cases
+[passed] PrimeBounds.Cases
+[passed] PrimeBounds.Components
+replaying PrimeBounds.Second
+[passed] PrimeBounds.Second
+replaying PrimeBounds.Shift
+replaying PrimeBounds.Largest
+[passed] PrimeBounds.Largest
+[passed] PrimeBounds.Shift
+replaying PrimeBounds.Supply
+[passed] PrimeBounds.Supply
+replaying PrimeBounds.Return
+replaying PrimeBounds.Pair
+[passed] PrimeBounds.Pair
+[passed] PrimeBounds.Return
+replaying PrimeBounds.ThreeGap
+[passed] PrimeBounds.ThreeGap
+replaying PrimeBounds.ThreeMixed
+[passed] PrimeBounds.ThreeMixed
+replaying PrimeBounds.Triple
+[passed] PrimeBounds.Triple
+replaying PrimeBounds.Main
+[passed] PrimeBounds.Main
+replaying PrimeBounds.Audit with --fresh
+[fresh] PASS
+replaying PrimeBounds.Solution
+[passed] PrimeBounds.Solution
+replaying PrimeBounds.Audit
+[passed] PrimeBounds.Audit
+[replay] PASS for 21 modules
+[source] 21 modules, 93 public lemmas and theorems
+PASS: 21 modules compiled and replayed, 93 axiom reports.

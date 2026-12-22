@@ -1,0 +1,6 @@
+* text=auto eol=lf
+# Preserve the exact Lean inputs hashed by check.py on every platform.
+*.lean -text diff whitespace=cr-at-eol
+*.zip binary
+*.bundle binary
+*.pdf binary

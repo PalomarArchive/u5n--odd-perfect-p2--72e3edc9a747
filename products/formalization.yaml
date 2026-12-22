@@ -1,0 +1,101 @@
+version: v0.4
+project:
+  name: "Products of two and three prime divisors of an odd perfect number"
+  description: >-
+    Let N be odd and perfect. If b < c are prime divisors of N, then
+    (bc)^15 ≤ 2^60 N^7. If a < b < c are prime divisors, then
+    (abc)^75 ≤ 2^400 N^41. Thus the products of the two or three largest
+    distinct prime divisors have exponents 7/15 and 41/75 respectively.
+    The proof keeps the quotient u when b^2+b+1 = cu, and uses a
+    congruence modulo a^2 to bound the overlap with (c+1)u in the
+    three-prime case. Neither bound needs an external size estimate for N.
+  authors: ["Haozun Huang"]
+  responsible_maintainers: ["Haozun Huang"]
+  license: MIT
+classification:
+  arxiv: [math.NT]
+  msc2020: ["11A25", "11A05"]
+sources:
+  - title: "Products of two and three prime divisors of an odd perfect number"
+    authors: ["Haozun Huang"]
+    id: "https://doi.org/10.5281/zenodo.25508424"
+    type: paper
+    relationship: formalizes
+    location: "Theorems A and B, sections 2–7 and Appendix A. Included in products/paper/prime-products.pdf."
+    note: >-
+      The formal and written arguments were developed together. Section 8
+      compares prior work and is independent of the formalized statements.
+  - title: "Power-Saving Upper Bounds on the Largest Prime Factors and Prime Products of an Odd Perfect Number"
+    authors: ["Bradley Arthur Taylor"]
+    id: "https://github.com/batchatco/opn-prime-factors/blob/v2.0.0/paper/main.tex"
+    type: paper
+    relationship: adapts
+    location: "Sections 2–4 and 6"
+    note: >-
+      We adapt the gap and prime removal arguments, including the distinction
+      between a linear prime dividing b^2+b+1 and one supplied externally.
+  - title: "Improved Bounds for the Radical and Prime Factors of Odd Perfect Numbers"
+    authors: ["Qiyi Xin"]
+    id: "https://doi.org/10.5281/zenodo.25191348"
+    type: paper
+    relationship: background
+    location: "Section 5"
+    note: "Related quadratic congruence. No external prime-factor bound is assumed."
+  - title: "A power saving for every prime divisor of an odd perfect number"
+    authors: ["Haozun Huang"]
+    id: "https://hexagonmath.org/2612.05683v1"
+    type: paper
+    relationship: background
+    location: "Section 3"
+    note: "The short-exponent analysis motivates the second reduction. No abc input is used."
+related_formalizations:
+  - id: "https://github.com/u5n/odd-perfect-p2/tree/f4ee75b9ad9db4d25c190906399f4d12ab637a74"
+    relationship: adapts
+    note: >-
+      The earlier second-prime project and this development share the
+      2/11 proof and foundational modules. This project uses their Lean
+      4.36.0 versions. The two product theorems are the new targets.
+  - id: "https://github.com/batchatco/opn-prime-factors/tree/v2.0.0"
+    relationship: other
+    note: "Related formalization of Taylor's estimates. No files are imported from it."
+automation:
+  methods:
+    - method: agent
+      framework: OpenAI Codex
+      models: ["GPT-6"]
+      tool_setup: >-
+        Haozun Huang directed the research and set the verification goals.
+        The agent investigated prior results, devised and wrote proofs,
+        extended the Lean formalization, ran Lean, leanchecker and exact
+        arithmetic checks, and prepared the manuscript and repository.
+  notes: >-
+    The model label describes the present session. Earlier AI-assisted
+    modules include the second-prime project and shared elementary lemmas.
+    See that project's disclosure for its own model history. The proof
+    uses Mathlib tactics and a local macro to combine logarithmic estimates.
+review:
+  status: unchecked
+  notes: "Automated verification only. No independent human review or priority determination is claimed."
+fidelity:
+  divergences: >-
+    The statements use integer powers, with prime divisors in increasing
+    order. The ranked corollaries use zero for a missing rank.
+status:
+  scope: "Products of any two or any three distinct prime divisors of an odd perfect number."
+  known_gaps:
+    - "No claim about the existence or nonexistence of odd perfect numbers."
+    - "The literature comparison in Section 8 is a written argument outside the formal targets."
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: [propext, Quot.sound, Classical.choice]
+  main_results:
+    - declaration: PrimeBounds.product_pair
+      file: products/PrimeBounds/Solution.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      comparator_config: products/comparator.json
+    - declaration: PrimeBounds.product_triple
+      file: products/PrimeBounds/Solution.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      comparator_config: products/comparator.json

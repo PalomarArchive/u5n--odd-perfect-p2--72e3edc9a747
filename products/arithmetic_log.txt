@@ -1,0 +1,7 @@
+SymPy 1.14.0
+Polynomial identities: 18
+Exact slack identities: 38 | exponent savings vs Taylor: 2/231, 1/75, 1/75
+Supply assignments up to four components: 390
+Small-input regression checks: 2461
+Linear and shifted-modulus regression checks: 544 32320
+PASS

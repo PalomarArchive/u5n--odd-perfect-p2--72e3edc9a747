@@ -1,0 +1,707 @@
+\documentclass[12pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[letterpaper,textwidth=6.50in,textheight=9.08in,headheight=15pt,headsep=17pt,footskip=26pt]{geometry}
+\usepackage{amsmath,amsthm,amssymb,mathtools,booktabs,microtype,fancyhdr,xcolor}
+\definecolor{ink}{HTML}{183D54}
+\usepackage[unicode,colorlinks=true,linkcolor=ink,citecolor=ink,urlcolor=ink,
+ pdftitle={Products of two and three prime divisors of an odd perfect number},
+ pdfauthor={Haozun Huang},pdfsubject={Elementary bounds with proofs in Lean 4}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\scshape Prime products in odd perfect numbers}
+\fancyhead[R]{\small Haozun Huang}\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\setlength{\parindent}{1.15em}
+\setlength{\emergencystretch}{1.3em}
+\raggedbottom
+\newtheorem{thm}{Theorem}
+\renewcommand{\thethm}{\Alph{thm}}
+\newtheorem{lemma}{Lemma}[section]
+\newtheorem{prop}[lemma]{Proposition}
+\newcommand{\ord}{\parallel}
+\newcommand{\doi}[1]{\href{https://doi.org/#1}{doi\string:\,#1}}
+\newcommand{\code}[1]{\texttt{\small #1}}
+\newcommand{\Fn}{F}
+\newcommand{\N}{\mathbb N}
+\newcommand{\g}{\gcd}
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+{\LARGE\bfseries\color{ink} Products of two and three prime divisors\\[3pt]
+of an odd perfect number\par}
+\vspace{12pt}
+{\large Haozun Huang}\par
+\smallskip
+{\small\href{https://orcid.org/0009-0001-3656-0400}{ORCID 0009-0001-3656-0400}\quad$\cdot$\quad\doi{10.5281/zenodo.25508424}}
+\end{center}
+\begin{abstract}
+For an odd perfect number $N$, the product of any two distinct prime divisors is
+at most $16N^{7/15}$. The product of any three is at most $2^{16/3}N^{41/75}$.
+The key case has $b^2\ord N$, $c\ord N$ and $b^2+b+1=cu$.
+We keep the quotient $u$ in the divisor $b^2+b+1+u$ and bound its common
+part with the prime powers whose divisor sums supply $b^2$. For three primes
+a second reduction exploits the whole square of a smaller prime. We also
+recover the bound $4N^{2/11}$ for the second largest prime. All three estimates
+are elementary and verified in Lean 4.
+\end{abstract}
+\section{The bounds}
+A positive integer $N$ is perfect if $\sigma(N)=2N$, where $\sigma$ sums the positive
+divisors. Throughout, $N$ is odd and perfect. The questions here concern the size
+of factors of such a number. Its existence remains open.
+
+\begin{thm}\label{thm:pair}
+For any prime divisors $b<c$ of $N$,
+\[
+                         (bc)^{15}\le 2^{60}N^7.
+\]
+\end{thm}
+\begin{thm}\label{thm:three}
+For any prime divisors $a<b<c$ of $N$,
+\[
+                         (abc)^{75}\le 2^{400}N^{41}.
+\]
+\end{thm}
+\begin{thm}[Huang {\cite{p2}}]\label{thm:p2}
+For any prime divisors $b<c$ of $N$, we have $b^{11}\le 2^{22}N^2$.
+\end{thm}
+
+Write $P_1>P_2>P_3$ for the three largest distinct prime divisors.
+Choosing these primes gives the following comparison of exponents.
+\begin{center}
+\begin{tabular}{@{}lccc@{}}
+\toprule
+Quantity & Taylor \cite{Taylor} & This paper & Difference\\
+\midrule
+$P_1P_2$ & $12/25$ & $7/15$ & $1/75$\\
+$P_1P_2P_3$ & $14/25$ & $41/75$ & $1/75$\\
+$P_2$ & $4/21$ & $2/11$ & $2/231$\\
+\bottomrule
+\end{tabular}
+\end{center}
+The table compares stated theorems. Some sharper estimates are implicit in
+earlier work. In particular, Section~\ref{sec:prior} derives the intermediate
+three-prime exponent $11/20$ from earlier arguments. Theorem~B saves a
+further $1/300$. Theorem~C appeared in the author's earlier Lean repository.
+We include its proof in the appendix.
+
+\newpage
+\section{What is left after removing prime powers?}\label{sec:basic}
+Write $p^i\ord N$ if $p^i$ is the full power of $p$ dividing $N$. We call it a
+\emph{component}. Put
+\[
+ L_i(p)=1+p+\cdots+p^i,\qquad F(p)=L_2(p)=p^2+p+1.
+\]
+For a product $R$ of components write $S=\sigma(R)$. The other components
+have divisor sums at least as large as themselves. Thus
+\begin{equation}\label{eq:res}
+ R\le S\le2R,\qquad
+ p^i\ord N,\quad N=p^iR\quad\Longrightarrow\quad
+ p^i\mid S,\quad L_i(p)\mid 2R,\quad p^{2i}\le2N .
+\end{equation}
+Indeed $L_i(p)S=2p^iR$ and $L_i(p)$ is coprime to $p$.
+For odd $p$, $L_i(p)$ is even exactly when $i$ is odd. As $2N$ contains
+one factor of $2$, exactly one component has odd exponent.
+
+\paragraph{The case to keep in mind.}
+Suppose $N=b^2cR$ with $b^2,c$ components. Then
+\begin{equation}\label{eq:mix}
+ F(b)(c+1)S=2b^2cR,\qquad b^2\mid(c+1)S,\qquad c\mid F(b)S .
+\end{equation}
+If $c\nmid F(b)$, a component of $R$ must supply $c$ through its divisor sum.
+If $c\mid F(b)$, write $F(b)=cu$. In that case $b\nmid c+1$. Indeed, otherwise
+$u\equiv-1\pmod b$, and the two even multiples $c+1,u+1$ of $b$ are at least
+$2b$. This would give $F(b)\ge(2b-1)^2>F(b)$. This exclusion is the
+mutual-divisibility lemma of Zelinsky \cite{Zelinsky}.
+
+It follows that $S=b^2v$. Cancel $b^2c$ in \eqref{eq:mix} to get
+\begin{equation}\label{eq:shift}
+                   2R=Dv,\qquad D=(c+1)u=F(b)+u .
+\end{equation}
+The first expression for $D$ displays the factors we must account for. The
+second makes $b$ a root of a quadratic modulo $D$. This is the reason to
+retain the entire product $(c+1)u$.
+
+\begin{lemma}\label{lem:cube}
+Every prime divisor $q$ of $N$ satisfies $q^3\le8N$.
+\end{lemma}
+\begin{proof}
+For exponent at least two, use \eqref{eq:res}. Otherwise choose $s^i\ord N$
+with $L_i(s)=qd$, possible since $q\mid\sigma(N/q)$. Write $N=qs^iM$ and
+$g=\gcd(s^i,q+1)=s^j$. Put $A=(s-1)d$. Since $Aq+1=s^{i+1}$, we have
+$g\mid A-1$. Write $A=1+gv$. Modulo $s-1$ this gives $v+1\equiv0$,
+so $s-1\le2v$ since $s\ge3$. Thus $g(s-1)\le2gv<2A$ and $g\le2d$.
+Now $q+1\mid2s^iM$ gives $q\le2gM\le4dM$. Multiply by $q$ and use
+$qd\le2s^i$ to obtain $q^2\le8Ms^i$.
+\end{proof}
+Acquaah and Konyagin \cite{AK} give $q^3<3N$. The weaker version above
+keeps our proof self-contained.
+
+\newpage
+\section{An integer gap and one selected component}\label{sec:gap}
+The following argument adapts the successive removals of Taylor
+\cite[Section 2]{Taylor}. It measures what remains after selecting a component
+whose divisor sum is large, even when its base prime is small.
+
+For $z\ge1$ say that positive $X,Y$ have error at most $m$ if
+\[
+                   Xz\le Y(z+m),\qquad Yz\le X(z+m).
+\]
+When two such ratios are multiplied the new error is at most $m+n+mn$,
+since $(z+m)(z+n)\le z(z+m+n+mn)$. Four errors of size $2$ give
+$3^4-1=80$. If $AX=BY$ with $A,B$ distinct positive integers, then
+\begin{equation}\label{eq:sep}
+                 z\le80A .
+\end{equation}
+Indeed the two inequalities bound $|A-B|z$ by $80\min(A,B)$, and
+$|A-B|\ge1$.
+
+Use one of the following pairs for each component $r^e$.
+\begin{center}
+\begin{tabular}{@{}lcc@{}}
+\toprule
+Condition & $X_r$ & $Y_r$\\
+\midrule
+$r\ge z$ & $r^e$ & $L_e(r)$\\
+$L_e(r)\ge z$ & $r^{e+1}$ & $(r-1)L_e(r)$\\
+\bottomrule
+\end{tabular}
+\end{center}
+Both have error at most $2$. In the first row,
+$r(L_e(r)-r^e)=L_e(r)-1\le2r^e$. In the second, $X_r=Y_r+1$ and $Y_r\ge z$.
+
+\begin{lemma}\label{lem:single}
+Let $N=p^2q\,t^j R$ with the displayed prime powers full components.
+The factor $t^j$ may be absent. If a prime $x$ divides $S=\sigma(R)$ and
+$1\le w\le\min(p,q,t,x)$, omitting $t$ when absent, then
+\[
+                         wx^2\le2^{16}S^2 .
+\]
+\end{lemma}
+\begin{proof}
+Choose $s^i\ord R$ with $x\mid L_i(s)$, and write $R=s^iM$.
+Use the table for $p^2,q,t^j,s^i$ and multiply the four pairs. For an absent
+factor use $(1,1)$. At first set $z=\min(w,s)$ and use only the first row.
+Then $AX=BY$ with $A=2M$, $B=\sigma(M)$. Here $B$ is odd since $q+1$
+already supplies the factor $2$ in $2N$. Hence $z\le2^8M$ by \eqref{eq:sep}.
+
+If $s<w$, change just the pair for $s^i$ to the second row and take $z=w$.
+This is allowed because $L_i(s)\ge x$. Now $A=2M(s-1)$ and
+$B=s\sigma(M)$, again of opposite parity. Thus $w\le2^8Ms\le2^{16}M^2$.
+The same bound holds if $s\ge w$ by the first step. Finally $xM\le S$.
+\end{proof}
+
+\newpage
+\section{Bounding the overlap with a divisor sum}\label{sec:local}
+Suppose $d$ divides $L_e(s)$ and write $L_e(s)=hd$. How much of $s^e$ can
+also divide a given integer $D$? The next lemma answers the question when
+$d$ satisfies a quadratic relation modulo $D$. Compare the congruence for
+$F(p)$ in Xin \cite[Section 5]{Xin}. Here $D$ can change with the quotient $u$
+in \eqref{eq:shift}.
+
+\begin{lemma}\label{lem:overlap}
+Let $s$ be prime and $e,d,h,D,K$ positive integers with $L_e(s)=hd$.
+Suppose $D\mid d^2+Bd+C$ where
+\[
+  0\le B\le C,\qquad 1\le C\le3K^2,\qquad B\le3K.
+\]
+Then $g=\gcd(D,s^e)\le 2^8(hK)^4$. If $s\mid D$, then $s\le7(hK)^2$.
+\end{lemma}
+\begin{proof}
+Put $A=(s-1)h$. Since $Ad+1=s^{e+1}$, multiplying the relation by $A^2$
+and reducing modulo $g$ gives
+\[
+             g\mid H=1-BA+CA^2,\qquad 1\le H\le4s^2(hK)^2 .
+\]
+Write $g=s^j$, $X=hK$, and $U=1+Bh+Ch^2\le7X^2$. For $j\ge1$ we have
+$s\mid U$ by reduction modulo $s$. This proves the last assertion and
+settles $j\le1$. For $j\ge2$ use the exact identity
+\[
+                H+2sU=U+s(Bh+2)+s^2Ch^2 .
+\]
+Consequently $s^2\mid U+s(Bh+2)$, a positive integer at most
+$7X^2+5Xs$. It follows that $s\le7X$, and $g\le H\le196X^4$.
+\end{proof}
+
+\paragraph{Allocating two factors.}
+If a product of two primes divides $S=\prod_{s^e\ord R}L_e(s)$, choose a
+factor supplying the first prime, divide that factor by it, then choose
+one supplying the second. The primes may be equal. If the same component
+is chosen twice, use their product as $d$ in a \emph{single} application of
+Lemma~\ref{lem:overlap}. This prevents counting the same common divisor twice.
+For an unchosen component, $\gcd(D,s^e)\le s^e\le L_e(s)^4$. The local bounds
+multiply because the components are pairwise coprime.
+
+\paragraph{The two relations needed for $D=F(b)+u$.}
+Choose $K=\lfloor\sqrt u\rfloor+1$, so $u+1\le K^2\le4u$. We use
+\begin{align*}
+ b^2+b+(u+1)&=D,\\
+ (b^2)^2+(2u+1)b^2+(u+1)^2&=D(b^2-b+1+u).
+\end{align*}
+The first relation has parameter $K$ and the second $K^2$.
+Indeed $2u+1\le(u+1)^2$ and $2u+1\le3K^2$.
+Thus if $b^2\mid S$, the cost of the selected components is at most
+$2^{16}K^8\le 2^{24}u^4$ in either allocation. With $G=\gcd(D,R)$ this gives
+\begin{equation}\label{eq:combined}
+                         Gb^8\le2^{24}u^4 S^4.
+\end{equation}
+
+\newpage
+\section{The product of two primes}\label{sec:two}
+\begin{proof}[Proof of Theorem~A]
+If $c^2\mid N$, then \eqref{eq:res} gives $c^4\le2N$. Theorem~C gives
+\[
+ bc\le 2^{2+1/4} N^{2/11+1/4}\le16N^{7/15}.
+\]
+If $c\ord N$, then $b$ has positive even exponent. When this exponent is
+at least four, \eqref{eq:res} and Lemma~\ref{lem:cube} give
+\[
+ bc\le 2^{1/8+1}N^{1/8+1/3}\le16N^{7/15}.
+\]
+We are left with $N=b^2cR$ as in \eqref{eq:mix}. Set $S=\sigma(R)$.
+
+\medskip\noindent
+\textbf{Case 1. A component of $R$ supplies $c$.}
+If $c\nmid F(b)$, then $c\mid S$. Apply Lemma~\ref{lem:single} with $w=b$,
+$x=c$ and no extra component. This gives
+\[
+ bc^2\le2^{16}S^2\le2^{18}R^2,
+ \qquad b^5c^4\le2^{18}N^2 .
+\]
+The two exponents on the left differ by one. Cubing and using
+$c^3\le8N$ fills the difference exactly,
+\[
+                   (bc)^{15}=(b^5c^4)^3c^3\le 2^{57}N^7 .
+\]
+
+\medskip\noindent
+\textbf{Case 2. The square $b^2$ supplies $c$.}
+Here $F(b)=cu$. Use \eqref{eq:shift}, so $D=F(b)+u$ divides $2R$.
+It follows that $b^2\le D\le2G$ with $G=\gcd(D,R)$.
+From \eqref{eq:combined} we obtain
+\[
+ b^{10}\le 2^{25}u^4 S^4\le 2^{29}u^4R^4 .
+\]
+Now multiply by $c^4$ and substitute $cu=F(b)\le2b^2$. Cancel $b^8$
+and then use $N=b^2cR$ to get
+\begin{equation}\label{eq:pairshift}
+             b^2c^4\le 2^{33}R^4,\qquad b^{10}c^8\le2^{33}N^4 .
+\end{equation}
+The inequality $c/b^2\le2$ balances the exponents,
+\[
+        (bc)^{26}=(b^{10}c^8)^3(c/b^2)^2\le 2^{101}N^{12}.
+\]
+Thus this case gives the smaller exponent $6/13$. Since
+$101/26<4$ and $6/13<7/15$, the proof is complete.
+\end{proof}
+
+\paragraph{Where the exponent comes from.}
+Taylor \cite[Section 4]{Taylor} already obtains $7/15$ when $c\nmid F(b)$
+and $b^2\mid c+1$ for the two largest primes. His limiting case is Case 2.
+The estimate \eqref{eq:combined} moves the limiting case of the present
+argument to Case 1. The fact that $c$ divides $F(b)$ by itself gives only
+$c\le 2b^2$ and would lose the information in $u$.
+
+\newpage
+\section{A second reduction for three primes}\label{sec:return}
+Suppose $a<b<c$ and $N=a^2b^2cR$ with all three displayed powers full.
+The key configuration is a chain of divisibilities
+\[
+            b\mid F(a),\qquad c\mid F(b),\qquad b\mid \sigma(R).
+\]
+Here $F(a)<b^2$, so $F(a)$ can supply just one of the two factors $b$.
+Put
+\[
+ F(a)=bd,\qquad F(b)=cu,\qquad S=\sigma(R)=bv,\qquad D=F(b)+u.
+\]
+Dividing the perfect-number identity by $bc$ gives
+\begin{equation}\label{eq:chain}
+                 F(a)Dv=2ba^2R,\qquad a^2\mid Dv .
+\end{equation}
+The second conclusion uses $a\nmid F(a)$. We need to know how much of
+$a^2$ can occur in $D$.
+
+\begin{lemma}\label{lem:return}
+With the above notation,
+\[
+                  \gcd(a^2,D)\le17ud^2,\qquad c\le2^8 a^2v .
+\]
+\end{lemma}
+\begin{proof}
+The substitution $bd=F(a)$ gives
+\begin{equation}\label{eq:digits}
+ d^2D=a^2(a^2+2a+3+d)+a(2+d)+X,\qquad X=1+d+(u+1)d^2 .
+\end{equation}
+Here $1\le X\le4ud^2$. There are only three possibilities for the gcd.
+If it is $1$ there is nothing to prove. If it is $a$, then $a\mid X$,
+so $a\le4ud^2$. If it is $a^2$, use one more term of \eqref{eq:digits}.
+The positive integer $a(2+d)+X$ is a multiple of $a^2$, hence
+\[
+ a^2\le 3ad+4ud^2,\qquad
+ 6ad\le a^2+9d^2 .
+\]
+Together these give $a^2\le9d^2+8ud^2\le17ud^2$.
+
+By \eqref{eq:chain}, $a^2\le v\gcd(a^2,D)$. Multiply by $cb^2$ and use
+$cu\le2b^2$, $bd\le2a^2$ to obtain
+\[
+ a^2cb^2\le17v(cu)(bd)^2\le136va^4b^2 .
+\]
+Division proves the assertion.
+\end{proof}
+
+\paragraph{Why the square matters.}
+Reduction modulo $a$ alone bounds the base prime when it divides $D$.
+Reduction modulo $a^2$ controls the entire part of $a^2$ that $D$ can
+absorb. The rest must divide $v$. This is the distinction between a
+bound involving $a^3$ and the estimate $c\le2^8a^2v$ used below.
+
+\newpage
+\section{The product of three primes}\label{sec:three}
+Let $N=a^i b^j c^k R$, where $a<b<c$ and the three powers are components.
+Put $S=\sigma(R)$, $T=abc$, $B=bc$. One preliminary estimate is
+\begin{equation}\label{eq:threegap}
+                          a\le2^8R .
+\end{equation}
+Indeed set $X=a^i b^j c^k$, $Y=L_i(a)L_j(b)L_k(c)$. Then $2RX=SY$ and
+$X<Y$, so $2R>S$. Apply \eqref{eq:sep} with $z=a$ to the first row of
+the table in Section~\ref{sec:gap} for each of the three components.
+This works even if the prime of odd exponent is in $R$.
+
+\subsection*{Removing the larger exponents}
+\noindent\textbf{Suppose $k\ge2$.}
+If $j\ge2$, then $N\ge ab^2c^2R$, whence $T^2\le2^8N$.
+Otherwise $j=1$, $i\ge2$. Since $b,c$ are odd and $b<c$,
+$c\nmid b+1$. On writing $N=bc^k M$, we get $c^k\mid\sigma(M)$
+by cancellation. Hence $bc^4\le bc^{2k}\le2N$.
+Now $N\ge a^2bc^2 R$ and \eqref{eq:threegap} yield
+\[
+ T^3\le2^8Nb^2c
+ \le2^{8+1/4}N^{5/4}b^{7/4}
+ \le 2^{47/4}N^{69/44}
+\]
+by Theorem~C. Here $23/44<41/75$ and $47/12<400/75$.
+
+\medskip\noindent\textbf{Suppose $k=1$ and $\max(i,j)\ge4$.}
+Both $i,j$ are even, so $N\ge a^4 b^2cR$. Now \eqref{eq:threegap},
+Lemma~\ref{lem:cube} and Theorem~A give
+\begin{equation}\label{eq:high}
+ T^5\le2^8 Nc B^3\le2^{21}N^{1+1/3+7/5}=2^{21}N^{41/15}.
+\end{equation}
+This is the source of $41/75$. Taking fifteenth powers costs only $2^{315}$.
+
+\subsection*{Two squares and one linear component}
+We now have $N=a^2 b^2 cR$. The divisor sums satisfy
+\[
+ b^2\mid(c+1)F(a)S,\qquad c\mid F(b)F(a)S .
+\]
+If $c\mid S$ then $T^2=cN/R\le2N$. Otherwise we claim
+\begin{equation}\label{eq:force}
+                         c\le2b^2,\qquad b\mid S.
+\end{equation}
+If $c\mid F(b)$, then $b\nmid c+1$ by Section~\ref{sec:basic}.
+Thus $b^2\mid F(a)S$ and $F(a)<b^2$ gives the claim.
+Otherwise $c\mid F(a)$, so $c+1\le F(a)+1<b^2$. Also $b\nmid F(a)$
+since $bc>F(a)$. Hence $b^2\mid(c+1)S$ forces $b\mid S$ again.
+
+\newpage
+\subsection*{Combining the estimates}
+Write $S=bv$. Lemma~\ref{lem:single} applies with $(p,q,t^j)=(b,c,a^2)$,
+$x=b$ and $w=a$. Together with $S\le2R$ this says
+\begin{equation}\label{eq:inputs}
+        a\le2^{16}v^2,\qquad a^2b^3cv\le2N,
+        \qquad a^5b^6c^2\le2^{18}N^2.
+\end{equation}
+The last inequality follows by multiplying the first by the square of
+the second and cancelling $v^2$. We distinguish three possibilities.
+
+\medskip\noindent
+\textbf{If $c\nmid F(b)$}, then $c\mid F(a)$, so $c\le2a^2$. Consequently
+\[
+ T^{15}=(a^5b^6c^2)^4(c/a^2)^7(a/b)^9\le2^{79}N^8.
+\]
+\textbf{If $c\mid F(b)$ but $b\nmid F(a)$}, both factors $b$ must come
+from $S$. We have $b^2\le2R$, hence $T^2=cN/R\le4N$.
+
+\medskip\noindent
+\textbf{If $c\mid F(b)$ and $b\mid F(a)$}, we are in Section~\ref{sec:return}.
+Here are the four inequalities we need and the powers to which we raise them.
+\begin{center}
+\begin{tabular}{@{}lrl@{}}
+\toprule
+Inequality & Power & Source\\
+\midrule
+$a^2b^3cv\le2N$ & 19 & $bv=\sigma(R)$\\
+$c/b^2\le2$ & 11 & $c\mid F(b)$\\
+$c/(a^2v)\le2^8$ & 5 & Lemma~\ref{lem:return}\\
+$a/v^2\le2^{16}$ & 7 & Lemma~\ref{lem:single}\\
+\bottomrule
+\end{tabular}
+\end{center}
+The exponent of $v$ is $19-5-14=0$. The exponents of $a,b,c$ are
+$38-10+7$, $57-22$ and $19+11+5$, respectively. All three equal $35$.
+We get
+\[
+                          T^{35}\le2^{182}N^{19}.
+\]
+Each case with two squares thus satisfies $T^{35}\le 2^{185}N^{19}$
+since $79\cdot35\le185\cdot15$ and $8/15<19/35$. As
+$185/35<400/75$ and $19/35<41/75$, this completes Theorem~B.
+\hfill$\square$
+
+\paragraph{A weaker exponent at the same multiplier.}
+Theorem~B implies $T^9\le2^{48}N^5$, since $9\cdot400/75=48$ and
+$9\cdot41/75<5$. Keeping $v$ through the four inequalities above is
+what allows us to go beyond this $5/9$ estimate.
+
+\newpage
+\section{What earlier estimates already imply}\label{sec:prior}
+This section concerns the largest primes $a=P_3$, $b=P_2$, $c=P_1$.
+The symbol $\ll$ suppresses absolute constants. We compare with the
+individual inequalities inside earlier proofs. The estimates here are
+independent of our proofs of Theorems~A and B.
+
+\begin{prop}\label{prop:prior}
+The estimates of Taylor \cite{Taylor}, Xin \cite{Xin} and Huang
+\cite{power} imply $bc\ll N^{21/44}$ and $abc\ll N^{11/20}$.
+Only the elementary short-exponent part of \cite{power} is needed.
+\end{prop}
+\begin{proof}
+Consider first $b^2\ord N$, $c\ord N$, $F(b)=cu$.
+Write $N=b^2cM$ and $\sigma(M)=b^2t$. Thus $2M=t(F(b)+u)$ and
+\[
+                   b^4ct\ll N,\qquad u\ll b^2/c,\qquad c\ll b^2 .
+\]
+In \cite[Section 3]{power} take $(s,e,q,U)=(b,2,c,M)$ and use $u$ for
+the quotient there denoted by $c$. Here $\gcd(b^2,c+1)=1$. If $b\le2ut$, substitution gives
+$b^3c^2\ll N$. Hence $(bc)^7\ll N^3$ and $b^3c^4\ll N^{11/7}$,
+using $c\ll b^2$. Otherwise Proposition 3.2 of \cite{power} gives
+$M\ll u^6t^8$. Since $b^2t\le2M$,
+\[
+                 b^2\ll u^6t^7,\qquad b^{18}c^{13}\ll N^7.
+\]
+Using $c\ll b^2$ once more gives $(bc)^{44}\ll N^{21}$ and
+$b^3c^4\ll N^{7/4}$. For example, to obtain the latter raise the last
+bound on $b^{18}c^{13}$ to power $1/4$ and multiply by $(c/b^2)^{3/4}$.
+All other pair cases have exponent at most $7/15$ by Taylor, Section 4.
+This proves the pair assertion.
+
+For the triple use Taylor's branches in Section 6. When $c^2\mid N$,
+$T^3\ll Nb^2c$. Apply $b\ll N^{4/21}$ and $c\ll N^{1/5}$ by Taylor's Theorem 1.1
+and Xin's Theorem 5.1 \cite{Xin} for $c^2\ord N$ (use \eqref{eq:res} if $c^3\mid N$). The resulting exponent
+$(1+8/21+1/5)/3$ is less than $11/20$.
+In the high-exponent branch $T^5\ll Nb^3c^4$.
+If the pair is as above this gives $T\ll N^{11/20}$. Otherwise
+$bc\ll N^{7/15}$ and $c\ll N^{1/3}$ suffice.
+
+Taylor's remaining branches except 3b give exponent at most $6/11$.
+In 3b, $a^2\ord M$, $F(a)=bd$, and $a^5b^6c^2\ll N^2$. For $b\le2ut$
+we found $b^3c^2\ll N$, so $c\ll N^{2/7}$. Then
+$T^5\ll N^2 c^3/b\ll N^{19/7}$. For $b>2ut$, the row for $a^2$
+in Lemma 3.1 of \cite{power} can be assigned one $b$, since $F(a)<b^2$
+and $b\mid\sigma(M/a^2)$.
+It gives $a\ll ud^2$, hence $c\ll a^3$. Finally,
+\[
+ T^{40}=(a^5b^6c^2)^{11}(c/a^3)^5(c/b^2)^{13}\ll N^{22}.
+\]
+This gives the claimed $11/20$.
+\end{proof}
+
+\newpage
+\appendix
+\section{The smaller member of a pair}\label{sec:appendix}
+We give the proof of Theorem~C from \cite{p2}. The important point is to
+keep track of the \emph{same} integer $M$ in two estimates. If $w$ denotes
+the smaller prime, the difficult case will give
+\[
+                w\le2^{32}M^4,\qquad w^{16}M^2\le2^{16}N^3 .
+\]
+Squaring the second inequality eliminates $M$ against the first.
+We start with the local estimate that lets us keep $M^2$.
+
+\begin{lemma}\label{lem:cubic}
+Let $L_e(s)=hd$ with $s$ prime and $h,d$ positive integers. If $D\mid F(d)$,
+then $\gcd(D,s^e)\le64h^3$.
+\end{lemma}
+\begin{proof}
+Use the proof of Lemma~\ref{lem:overlap} with $B=C=K=1$. Put $A=(s-1)h$
+and $g=s^j=\gcd(D,s^e)$. We have $g\mid A^2-A+1$.
+For $j=0$ there is nothing to show. For $j=1$ we have $s\le1+h+h^2$.
+For $2\le j\le3$ the second reduction gives
+$s^2\le3h^2+3hs$, whence $s\le4h$ and $g\le64h^3$.
+
+Suppose $j\ge4$ and $s^j>64h^3$. Write
+\[
+                  s^j v=A^2-A+1\le s^2h^2 .
+\]
+Then $64h<s^2$, $s\le h$ and $j\le5$, since $j\ge6$ would give
+$s^2\le h$. Reduction modulo $s-1$ gives $v\equiv1\pmod{s-1}$.
+If $v>1$, then $v\ge s$, so $s^j\le sh^2\le h^3$. Thus $v=1$.
+For $j=4$, $A>1$ and the right side lies strictly between
+$(A-1)^2$ and $A^2$, so it cannot equal $s^4$.
+
+For $j=5$, put $x=s-1$. Expand $(1+x)^5+xh=1+x^2h^2$ and divide by $x$,
+\[
+                h+5=x(h^2-10-10x-5x^2-x^3).
+\]
+First $h\equiv-5\pmod x$. Substitution into the factor on the right now
+gives $x^2\mid h+5-15x$. But $s^3\le h^2$ and $64h<s^2$ imply $h>64s$.
+Hence $h+5-15x>0$. Also $64h<(x+1)^2\le4x^2$, so
+$h+5-15x<x^2$. This is impossible.
+\end{proof}
+
+\paragraph{Two uses of the lemma.}
+For $D=F(p)$ we may take either $d=p$ or $d=p^2$ because
+$F(p^2)=F(p)(p^2-p+1)$. Thus a divisor sum supplying two copies of $p$
+can be treated in one step.
+
+\newpage
+\subsection*{Retaining the unused product}
+Write $N=p^2qR$, $S=\sigma(R)$ and $w=\min(p,q)$, with no ordering
+assumption on $p,q$. Put $G=\gcd(F(p),R)$.
+If $p^2\mid S$, select one or two components as in Section~\ref{sec:local}
+to supply both copies of $p$. Let $M$ be the product of the remaining
+components of $R$. Then
+\begin{equation}\label{eq:both}
+             w\le2^{32}M^4,\qquad Gp^6M^2\le2^{12}S^3.
+\end{equation}
+
+For the first bound, suppose the selected components are $s^i,t^j$ with
+$s\le t$. Both divisor sums are at least $w$. Repeat the proof of
+Lemma~\ref{lem:single}. With $z=\min(w,s)$ we get $z\le2^8M$. If $s<w$,
+use the second row for $s^i$ and $z=\min(w,t)$ to obtain
+$z\le2^8Ms\le2^{16}M^2$. If also $t<w$, use the second row for both and
+take $z=w$, giving $w\le2^8Mst\le2^{32}M^4$. The parity separation persists
+because the new factors on the odd side are $s$ and $t$. For one selected
+component the two steps in Lemma~\ref{lem:single} suffice.
+
+For the second bound write each selected sum as $hd$ with $d=p$ or $p^2$
+and let $V$ be the product of the corresponding $h$'s.
+Then $S=p^2 V\sigma(M)$. The selected components contribute at most
+$2^{12}V^3$ to $G$ by Lemma~\ref{lem:cubic}. The others contribute at most
+$M$. Thus $Gp^6M^2\le2^{12}V^3p^6M^3\le2^{12}S^3$.
+Replacing $M$ prematurely by $\sigma(M)^3$ would lose the factor we need.
+
+\subsection*{One square and one linear component}
+We have $p^2\mid(q+1)S$, $q\mid F(p)S$ and $F(p)\mid2qR$.
+If $p\nmid q+1$, then $p^2\mid S$ and $p^2\le2qG$. Apply \eqref{eq:both}
+to get $p^8M^2\le2^{13}qS^3\le2^{16}qR^3$. Multiplication by $p^6q^2$
+gives $w^{16}M^2\le2^{16}N^3$. Hence $w^{33}\le2^{64}N^6$ as anticipated.
+
+If $p\mid q+1$, then $q\nmid F(p)$, $q\mid S$ and $F(p)\mid2R$.
+If $p^2\mid q+1$, then $p^2\le2q$ and $q\le2R$, so $w^6\le p^6\le8N$.
+Otherwise $pq\mid S$. Write $q+1=kp$ and apply Lemma~\ref{lem:overlap}
+with $D=F(p)$ to the selected components, using the following identities.
+\begin{align*}
+ q^2+(k+2)q+F(k)&=k^2F(p),\\
+ (pq)^2+(k-1)pq+F(k)&=(q^2-kq+k^2)F(p).
+\end{align*}
+Both have parameter $K=k$, and $d=p$ has $K=1$. Thus
+$G(pq)^4\le2^{16}k^4S^4$. From $p^2\le2G$, $S\le2R$, $kp\le2q$
+we get $p^{10}\le2^{25}R^4$, so $w^{22}\le p^{18}q^4\le2^{25}N^4$.
+
+\newpage
+\subsection*{Completing Theorem~C}
+If either exponent is at least three, \eqref{eq:res} gives $w^6\le2N$.
+Two linear components are impossible. In the mixed cases on the preceding
+page each bound implies $w^{11}\le2^{22}N^2$. It remains to handle two squares.
+
+Write $N=p^2r^2R$ with $p=w<r$, $S=\sigma(R)$. Then
+$p^2\mid F(r)S$ and $r^2\mid F(p)S$. Since $F(p)<r^2$, $r\mid S$.
+If $p^2\nmid F(r)$, we have $pr\mid S$ and $p^6\le2N$.
+If $r\nmid F(p)$, we have $r^2\mid S$ and again $p^6\le2N$.
+In the remaining case $p^2\mid F(r)$ and $r\mid F(p)$. Apply
+Lemma~\ref{lem:overlap} with $s=r$, $e=2$, $D=F(p)$, $d=p^2$, $K=1$.
+Then
+\[
+ r\le7(F(r)/p^2)^2\le28r^4/p^4,\qquad
+ p^6\le32p^2r^3\le64N .
+\]
+This finishes the proof. \hfill$\square$
+
+\section{Verification and scope}
+The Lean project is in \href{https://github.com/u5n/odd-perfect-p2/tree/main/products}{\texttt{u5n/odd-perfect-p2}, directory \texttt{products}}.
+It uses Lean 4.36.0 with pinned Mathlib. In \code{PrimeBounds} the public
+statements \code{two\_product}, \code{three\_product\_sharp} and
+\code{pair\_bound} are Theorems A, B and C. The module \code{Main}
+specializes them to the largest distinct primes using successive finite
+maxima. The supremum of an empty set of natural numbers is zero.
+
+\begin{center}
+\begin{tabular}{@{}ll@{}}
+\toprule
+Proof step & Lean modules\\
+\midrule
+Integer separation and component selection & \code{Gap}, \code{Supply}, \code{ThreeGap}\\
+Quadratic overlap and shifted modulus & \code{Local}, \code{Product}, \code{Shift}\\
+The return through a smaller square & \code{Return}, \code{ThreeMixed}\\
+Theorem C & \code{Cubic}, \code{Residual}, \code{Cases}, \code{Second}\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The proof combines multiplicative inequalities using exact real logarithm
+identities. The conclusions involve natural numbers only. The proof modules
+have no admitted steps. The separate Comparator challenge contains statement
+slots only and is never imported by the solution. The reported axioms for
+the main declarations are \code{propext}, \code{Classical.choice} and
+\code{Quot.sound}. The repository includes reproducible kernel and axiom
+checks and a separate symbolic check of the algebra. The comparison with
+earlier sources in Section~\ref{sec:prior} is a written argument.
+
+\newpage
+\section*{Context and attribution}
+Zelinsky \cite{Zelinsky} obtained the exponent $1/5$ for $P_2$.
+Bibby, Vyncke and Zelinsky \cite[Theorem 31]{BVZ} gave the stronger
+two-prime exponent $4/9$ outside a specified exceptional configuration.
+Theorem~A concerns all configurations. Taylor's removal estimates
+\cite{Taylor} are used here in a two-sided form. The identity
+\eqref{eq:shift} is already present in Taylor's Case 2a and in the
+short-supplier analysis of \cite{power}. Our argument uses it with a
+quadratic common-divisor bound and the second reduction \eqref{eq:digits}.
+
+For clarity about constants, the three bounds on the first page are
+smaller than Taylor's stated numerical bounds for $N\ge2^{400}$.
+For the products, the exponent savings $1/75$ absorb the multipliers
+$16$ and $2^{16/3}$ at this threshold, and Taylor's multipliers exceed one.
+For $P_2$, compare $4^{231}$ with $24576^{11}N^2$. The published lower
+bound $N>10^{1500}$ of Ochem and Rao \cite{OR} more than suffices.
+No size bound enters the proofs.
+
+\paragraph{Use of AI.}
+Haozun Huang directed this research and is the responsible author.
+OpenAI Codex was used extensively to search for arguments, develop the
+proofs, write and check the Lean code, compare earlier results and draft
+the manuscript. The earlier formalization \cite{p2} is reused and adapted
+here. Machine checking establishes the stated implications in Lean.
+It does not certify priority or the completeness of a literature search.
+
+\begin{thebibliography}{9}
+\small
+\bibitem{AK} P. Acquaah and S. Konyagin,
+On prime factors of odd perfect numbers,
+\emph{Int. J. Number Theory} \textbf{8} (2012), 1537--1540.
+\doi{10.1142/S1793042112500935}.
+\bibitem{BVZ} S. Bibby, P. Vyncke and J. Zelinsky,
+\href{https://math.colgate.edu/~integers/v115/v115.pdf}{On the third largest prime divisor of an odd perfect number},
+\emph{Integers} \textbf{21} (2021), A115.
+\bibitem{p2} H. Huang, An upper bound for the second largest distinct prime
+factor of an odd perfect number. Lean source, 21 December 2026.
+\href{https://github.com/u5n/odd-perfect-p2/tree/f4ee75b9ad9db4d25c190906399f4d12ab637a74}{GitHub, commit f4ee75b}.
+\bibitem{power} H. Huang, A power saving for every prime divisor of an odd
+perfect number, preprint (2026).
+\href{https://hexagonmath.org/2612.05683v1}{Hexagon 2612.05683v1}.
+\doi{10.5281/zenodo.25506833}.
+\bibitem{OR} P. Ochem and M. Rao,
+\href{https://www.lirmm.fr/~ochem/opn/opn.pdf}{Odd perfect numbers are greater than $10^{1500}$},
+\emph{Math. Comp.} \textbf{81} (2012), 1869--1877.
+\bibitem{Taylor} B. A. Taylor, Power-saving upper bounds on the largest prime
+factors and prime products of an odd perfect number,
+\href{https://github.com/batchatco/opn-prime-factors/blob/v2.0.0/paper/main.tex}{version 2.0.0} (2026).
+\doi{10.5281/zenodo.24944828}.
+\bibitem{Xin} Q. Xin, Improved bounds for the radical and prime factors of
+odd perfect numbers, preprint (2026). \doi{10.5281/zenodo.25191348}.
+\bibitem{Zelinsky} J. Zelinsky, Upper bounds on the second largest prime
+factor of an odd perfect number, \emph{Int. J. Number Theory} \textbf{15} (2019), 1183--1189.
+\doi{10.1142/S1793042119500659}.
+\end{thebibliography}
+\end{document}
