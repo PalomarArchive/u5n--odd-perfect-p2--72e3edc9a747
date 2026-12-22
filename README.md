@@ -1,6 +1,6 @@
 # Prime divisors of odd perfect numbers
 
-[Read the paper](products/paper/prime-products.pdf) · [Zenodo](https://doi.org/10.5281/zenodo.25508424) · [Proofs and verification logs](products/) · [中文证明](products/PROOF.md)
+[Read the paper](products/paper/prime-products.pdf) · [Zenodo](https://doi.org/10.5281/zenodo.25508424) · [Proofs and verification logs](products/)
 
 Let $P_1>P_2>P_3$ be the three largest distinct prime divisors of an odd perfect number $N$. The product bounds hold for any two or three distinct prime divisors.
 
@@ -9,6 +9,20 @@ P_1 P_2 \le 16 N^{7/15}, \qquad P_1 P_2 P_3 \le 2^{16/3} N^{41/75}.
 $$
 
 The [product project](products/) includes the proofs of both inequalities and the second-prime bound used below. Run its checks inside `products/` with Lean 4.36.0. The original project at the repository root uses Lean 4.37.1 and has its own Comparator configuration. Each directory pins its own Mathlib revision.
+
+## What changed
+
+The new results bound products of primes without any conjectural input. Each row gives the exponent of $N$ after suppressing an absolute multiplier. A smaller exponent gives a stronger asymptotic bound.
+
+| Quantity | [Taylor, Theorems 1.1, 1.2, 1.4](https://doi.org/10.5281/zenodo.24944828) | What earlier arguments imply | This project | Exponent saved |
+|---|---:|---:|---:|---:|
+| Two largest primes, $P_1P_2$ | $12/25$ | $21/44$ | **$7/15$** | $7/660$ |
+| Three largest primes, $P_1P_2P_3$ | $14/25$ | $11/20$ | **$41/75$** | $1/300$ |
+| Second prime, $P_2$ | $4/21$ | [$2/11$](https://github.com/u5n/odd-perfect-p2/tree/f4ee75b9ad9db4d25c190906399f4d12ab637a74) | Reused | Previously $2/231$ vs. Taylor |
+
+The two product exponents each improve Taylor's stated bounds by $1/75$. The more demanding comparison uses individual steps from Taylor, [Xin](https://doi.org/10.5281/zenodo.25191348) and [Huang](https://doi.org/10.5281/zenodo.25506833). [Section 8](products/paper/prime-products.pdf#page=9) derives the intermediate exponents. In particular $5/9$ is weaker than $11/20$, so the former appears only as a corollary.
+
+The [earlier single-prime paper](https://hexagonmath.org/2612.05683v1) bounds any one prime divisor with exponent $9/28$ using an effective $abc$ input. Even with that input, multiplying by the earlier $P_2$ estimate gives $9/28+2/11=155/308>1/2$. The pair proof keeps the quotient when one prime divides the divisor sum of another prime's square. The triple proof also tracks how much of the smallest square must divide the remaining quotient. Both estimates exploit relations invisible in separate bounds.
 
 ## The second largest prime factor
 

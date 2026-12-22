@@ -1,6 +1,6 @@
 # Products of two and three prime divisors of an odd perfect number
 
-[Paper (PDF)](paper/prime-products.pdf) · [TeX source](paper/prime-products.tex) · [Zenodo](https://doi.org/10.5281/zenodo.25508424) · [中文证明](PROOF.md) · [文献比较](LITERATURE.md)
+[Paper (PDF)](paper/prime-products.pdf) · [TeX source](paper/prime-products.tex) · [Zenodo](https://doi.org/10.5281/zenodo.25508424) · [Comparison with earlier work](LITERATURE.md)
 
 Let $N$ be an odd perfect number. Choose any distinct prime divisors in increasing order. The product estimates apply in particular to the two and three largest prime factors. They use no numerical lower bound on $N$ and no conjecture.
 

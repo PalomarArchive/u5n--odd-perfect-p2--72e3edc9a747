@@ -68,21 +68,20 @@ For any prime divisors $b<c$ of $N$, we have $b^{11}\le 2^{22}N^2$.
 Write $P_1>P_2>P_3$ for the three largest distinct prime divisors.
 Choosing these primes gives the following comparison of exponents.
 \begin{center}
-\begin{tabular}{@{}lccc@{}}
+\begin{tabular}{@{}lcccc@{}}
 \toprule
-Quantity & Taylor \cite{Taylor} & This paper & Difference\\
+Quantity & Taylor \cite{Taylor} & Implicit bound & Here & Saving$^{*}$\\
 \midrule
-$P_1P_2$ & $12/25$ & $7/15$ & $1/75$\\
-$P_1P_2P_3$ & $14/25$ & $41/75$ & $1/75$\\
-$P_2$ & $4/21$ & $2/11$ & $2/231$\\
+$P_1P_2$ & $12/25$ & $21/44$ & $7/15$ & $7/660$\\
+$P_1P_2P_3$ & $14/25$ & $11/20$ & $41/75$ & $1/300$\\
 \bottomrule
 \end{tabular}
 \end{center}
-The table compares stated theorems. Some sharper estimates are implicit in
-earlier work. In particular, Section~\ref{sec:prior} derives the intermediate
-three-prime exponent $11/20$ from earlier arguments. Theorem~B saves a
-further $1/300$. Theorem~C appeared in the author's earlier Lean repository.
-We include its proof in the appendix.
+\noindent$^{*}$Each saving is measured against the implicit bound derived in
+Section~\ref{sec:prior}. Against Taylor's stated theorems both savings are $1/75$.
+The new assertions are Theorems~A and B. The author's earlier proof
+\cite{p2} of Theorem~C lowered Taylor's $4/21$ to $2/11$ for $P_2$.
+Appendix~A includes that argument.
 
 \newpage
 \section{What is left after removing prime powers?}\label{sec:basic}
@@ -505,6 +504,19 @@ It gives $a\ll ud^2$, hence $c\ll a^3$. Finally,
 \]
 This gives the claimed $11/20$.
 \end{proof}
+
+\paragraph{Why the earlier individual bounds do not suffice.}
+The author's earlier paper \cite{power} treats a single prime divisor.
+Its $9/28$ estimate uses an effective $abc$ input. Even granting that
+estimate, multiplying it by the second-prime bound \cite{p2} gives only
+\[
+       P_1P_2\ll N^{9/28+2/11}=N^{155/308},\qquad 155/308>1/2.
+\]
+Theorem~A instead uses the relation between the two divisor sums.
+Theorem~B also measures the part of $a^2$ that must divide the remaining
+quotient. Neither uses the $abc$ input. The earlier $5/9$ intermediate
+estimate for three primes is already weaker than $11/20$, which is why
+we record it only as a corollary.
 
 \newpage
 \appendix

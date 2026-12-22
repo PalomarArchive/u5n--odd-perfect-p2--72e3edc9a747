@@ -21,16 +21,16 @@ classification:
   msc2020: ["11A25", "11A05"]
 
 sources:
-  - title: "奇完全数的第二大素因子 · 逐引理证明"
-    id: "urn:sha256:c91002e240d563072fc387bbffc39410d4f95d429dad64ca346e463140ab3d6b"
-    type: other
+  - title: "Products of two and three prime divisors of an odd perfect number"
+    authors: ["Haozun Huang"]
+    id: "https://doi.org/10.5281/zenodo.25508424"
+    type: paper
     relationship: other
-    location: "Local companion note prime_bounds/PROOF.md, opening theorem and sections 1–6"
+    location: "Theorem C and Appendix A, products/paper/prime-products.pdf"
     note: >-
-      Codex drafted this unpublished companion note during the same project
-      as the Lean development. It describes the argument for the two
-      statements here. The digest identifies the file. Its discussion of
-      the largest prime in section 7 does not supply an additional theorem.
+      This subsequent account gives the proof of the earlier second-prime
+      estimate formalized at the repository root. The two product estimates
+      in the paper are verified separately in the products directory.
   - title: "Power-Saving Upper Bounds on the Largest Prime Factors and Prime Products of an Odd Perfect Number"
     authors: ["Bradley Arthur Taylor"]
     id: "https://github.com/batchatco/opn-prime-factors/blob/v2.0.0/paper/main.tex"
@@ -79,7 +79,7 @@ automation:
         Haozun Huang set the research direction and requested a machine-checked
         improvement. The agent investigated previous bounds, developed the
         cubic estimate and its combination with the residual cofactor argument,
-        wrote the PrimeBounds proofs and companion note, and ran arithmetic
+        wrote the PrimeBounds proofs and supporting documentation, and ran arithmetic
         tests, Lean 4.36.0 and leanchecker. It reused the Weights and Core
         modules of an earlier AI-assisted project on radicals.
     - method: agent
